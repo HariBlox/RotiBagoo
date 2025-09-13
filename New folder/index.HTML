@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roti Prancis Lezat</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #61401e;
+      color: hsl(268, 54%, 23%);
+    }
+    header {
+      background-color: #002765;
+      padding: 30px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    .cart-icon {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      cursor: pointer;
+      font-size: 1.6em;
+    }
+    .cart-count {
+      background: red;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.8em;
+      position: absolute;
+      top: 15px;
+      right: 15px;
+    }
+    nav {
+      background-color: #61401e;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+    }
+    nav a {
+      margin: 0 20px;
+      text-decoration: none;
+      color: black;
+      font-weight: 600;
+    }
+    nav a:hover { color: #d2691e; }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background: #fff3e0;
+    }
+    .hero img {
+      max-width: 450px;
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 8px 15px rgba(210,105,30,0.3);
+      margin: 20px;
+    }
+
+    .gallery {
+      padding: 40px 20px;
+      background-color: #fff3e0;
+      text-align: center;
+    }
+    .gallery h3 { font-size: 2em; margin-bottom: 25px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(210,105,30,0.2);
+    }
+
+    .products {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .products h3 { font-size: 2em; margin-bottom: 25px; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .product {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(210,105,30,0.2);
+      padding: 15px;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      background: #d2691e;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9em;
+    }
+    .btn:hover { background: #a0521d; }
+
+    /* Slide Cart */
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 350px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+      transition: right 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-panel.open { right: 0; }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      background: #d2691e;
+      color: #fff;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+    .cart-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 10px;
+    }
+    .item-info { flex: 1; }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .qty-btn {
+      background: #d2691e;
+      color: #fff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .cart-footer {
+      padding: 15px;
+      border-top: 1px solid #ddd;
+    }
+    .checkout-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #d2691e;
+      color: #fff;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Popup nomor WA */
+    .wa-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 2000;
+      display: none;
+      width: 280px;
+      text-align: center;
+    }
+    .wa-popup button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      background: #d2691e;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Roti Prancis Lezat</h1>
+    <div class="cart-icon">🛒</div>
+    <div class="cart-count">0</div>
+  </header>
+
+  <nav>
+    <a href="#galeri">Galeri</a>
+    <a href="#produk">Produk</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <section class="hero">
+    <img src="sandwich.jpg" alt="Sandwich Lezat">
+    <div>
+      <h2>Rasakan Sensasi Roti Prancis Asli</h2>
+      <p>Lezat, renyah di luar, lembut di dalam. Dibuat dengan resep tradisional Prancis dan bahan berkualitas tinggi.</p>
+      <a href="#produk" class="btn">Pesan Sekarang</a>
+    </div>
+  </section>
+
+  <section class="gallery" id="galeri">
+    <h3>Galeri Produk</h3>
+    <div class="gallery-grid">
+      <img src="sandwich1.jpeg" alt="Sandwich 1">
+      <img src="sandwich2.jpeg" alt="Sandwich 2">
+      <img src="sandwich3.jpeg" alt="Sandwich 3">
+      <img src="sandwich4.jpeg" alt="Sandwich 4">
+    </div>
+  </section>
+
+  <section class="products" id="produk">
+    <h3>Daftar Produk</h3>
+    <div class="product-grid">
+      <div class="product">
+        <img src="sandwich.jpg" alt="Sandwich Original">
+        <h4>Sandwich Original</h4>
+        <p>Rp20.000</p>
+        <button class="btn add-cart" data-name="Sandwich Original" data-price="20000" data-img="sandwich1.jpg">Tambah ke Keranjang</button>
+      </div>
+      <div class="product">
+        <img src="sandwich1.jpeg" alt="Sandwich Keju">
+        <h4>Sandwich Keju</h4>
+        <p>Rp25.000</p>
+        <button class="btn add-cart" data-name="Sandwich Keju" data-price="25000" data-img="sandwich2.jpg">Tambah ke Keranjang</button>
+      </div>
+      <div class="product">
+        <img src="sandwich3.jpeg" alt="Sandwich Ayam">
+        <h4>Sandwich Ayam</h4>
+        <p>Rp28.000</p>
+        <button class="btn add-cart" data-name="Sandwich Ayam" data-price="28000" data-img="sandwich3.jpg">Tambah ke Keranjang</button>
+      </div>
+      <div class="product">
+        <img src="sandwich4.jpeg" alt="Sandwich Telur">
+        <h4>Sandwich Telur</h4>
+        <p>Rp22.000</p>
+        <button class="btn add-cart" data-name="Sandwich Telur" data-price="22000" data-img="sandwich4.jpg">Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" style="padding:40px 20px; text-align:center;">
+  <h3>Hubungi Kami</h3>
+  <p>Instagram: <a href="https://www.instagram.com/bagoo.bread" target="_blank">@bagoo.bread</a></p>
+  <p>WhatsApp 1: <a href="https://wa.me/6282229978406" target="_blank">+62 822-2997-8406</a></p>
+  <p>WhatsApp 2: <a href="https://wa.me/6281259641743" target="_blank">+62 812-5964-1743</a></p>
+</section>
+
+  <!-- Slide Cart -->
+  <div class="cart-panel" id="cart">
+    <div class="cart-header">
+      <span>Keranjang</span>
+      <button onclick="toggleCart()">❌</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+      <div class="cart-footer">
+  <div id="cart-total" style="margin-bottom:10px; font-weight:bold; font-size:1.1em; text-align:right;">
+    Total: Rp0
+  </div>
+  <button class="checkout-btn" onclick="checkout()">Checkout</button>
+</div>
+    </div>
+  </div>
+
+  <!-- Popup nomor WA -->
+  <div class="wa-popup" id="wa-popup">
+    <p>Pilih nomor WhatsApp:</p>
+    <button onclick="sendWA('6282229978406')">+62 822-2997-8406</button>
+    <button onclick="sendWA('6281259641743')">+62 812-5964-1743</button>
+  </div>
+
+  <script>
+    const cart = [];
+    const cartIcon = document.querySelector('.cart-icon');
+    const cartPanel = document.getElementById('cart');
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartCount = document.querySelector('.cart-count');
+
+    function toggleCart() {
+      cartPanel.classList.toggle('open');
+    }
+    cartIcon.addEventListener('click', toggleCart);
+
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = parseInt(btn.dataset.price);
+        const img = btn.dataset.img;
+        const item = cart.find(i => i.name === name);
+        if (item) {
+          item.qty++;
+        } else {
+          cart.push({ name, price, img, qty: 1 });
+        }
+        updateCart();
+      });
+    });
+function updateCart() {
+  cartItemsEl.innerHTML = '';
+  let totalItems = 0;
+  let totalPrice = 0;
+
+  cart.forEach((item, index) => {
+    totalItems += item.qty;
+    totalPrice += item.price * item.qty;
+    cartItemsEl.innerHTML += `
+      <div class="cart-item">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="item-info">
+          <div>${item.name}</div>
+          <div>Rp${item.price * item.qty}</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(${index},-1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${index},1)">+</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  cartCount.textContent = totalItems;
+  document.getElementById('cart-total').textContent = `Total: Rp${totalPrice}`;
+}
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Keranjang kosong!");
+        return;
+      }
+      document.getElementById('wa-popup').style.display = 'block';
+    }
+
+    function sendWA(number) {
+      const order = cart.map(i => `${i.name} x${i.qty} = Rp${i.price * i.qty}`).join('%0A');
+      const url = `https://wa.me/${number}?text=Halo,%20saya%20ingin%20pesan:%0A${order}`;
+      window.open(url, '_blank');
+      document.getElementById('wa-popup').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
